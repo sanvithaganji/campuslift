@@ -147,6 +147,11 @@ export default function ViewMatches({ user }) {
                           <span>{match.distance}</span>
                           <span className="font-medium text-emerald-600">Meeting: {match.meeting_point}</span>
                         </div>
+                        {match.type === 'user' && (
+                          <p className="text-xs text-gray-500 italic">
+                            Split cab/auto fare with this rider
+                          </p>
+                        )}
                         {match.type === 'driver' && (
                           <div className="flex items-center space-x-2 text-sm">
                             <Badge variant="secondary">
