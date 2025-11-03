@@ -82,7 +82,7 @@ export default function RideRequest({ user }) {
                       className="flex flex-col items-center justify-center rounded-lg border-2 border-gray-200 bg-white p-4 hover:bg-gray-50 peer-data-[state=checked]:border-emerald-600 peer-data-[state=checked]:bg-emerald-50 cursor-pointer smooth-transition"
                     >
                       <span className="font-semibold">Ride Sharing</span>
-                      <span className="text-xs text-gray-500 text-center mt-1">Share with students</span>
+                      <span className="text-xs text-gray-500 text-center mt-1">Split cab/auto fare</span>
                     </Label>
                   </div>
                   <div data-testid="vehicle-pooling-option">
@@ -93,6 +93,37 @@ export default function RideRequest({ user }) {
                     >
                       <span className="font-semibold">Vehicle Pooling</span>
                       <span className="text-xs text-gray-500 text-center mt-1">Join a driver</span>
+                    </Label>
+                  </div>
+                </RadioGroup>
+              </div>
+
+              {/* Timing Type */}
+              <div className="space-y-3">
+                <Label>When do you need the ride?</Label>
+                <RadioGroup
+                  value={formData.timing_type}
+                  onValueChange={(value) => setFormData({...formData, timing_type: value})}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  <div data-testid="now-option">
+                    <RadioGroupItem value="Now" id="now" className="peer sr-only" />
+                    <Label
+                      htmlFor="now"
+                      className="flex flex-col items-center justify-center rounded-lg border-2 border-gray-200 bg-white p-4 hover:bg-gray-50 peer-data-[state=checked]:border-emerald-600 peer-data-[state=checked]:bg-emerald-50 cursor-pointer smooth-transition"
+                    >
+                      <span className="font-semibold">Now</span>
+                      <span className="text-xs text-gray-500 text-center mt-1">Find ride immediately</span>
+                    </Label>
+                  </div>
+                  <div data-testid="scheduled-option">
+                    <RadioGroupItem value="Scheduled" id="scheduled" className="peer sr-only" />
+                    <Label
+                      htmlFor="scheduled"
+                      className="flex flex-col items-center justify-center rounded-lg border-2 border-gray-200 bg-white p-4 hover:bg-gray-50 peer-data-[state=checked]:border-emerald-600 peer-data-[state=checked]:bg-emerald-50 cursor-pointer smooth-transition"
+                    >
+                      <span className="font-semibold">Scheduled</span>
+                      <span className="text-xs text-gray-500 text-center mt-1">Book for later</span>
                     </Label>
                   </div>
                 </RadioGroup>
