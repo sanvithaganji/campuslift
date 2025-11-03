@@ -80,7 +80,7 @@ export default function Dashboard({ user, onLogout }) {
             </Avatar>
             <div>
               <h2 className="text-3xl font-bold text-gray-800">Welcome, {user.name}!</h2>
-              <p className="text-gray-600">{user.branch} • {user.college_id}</p>
+              <p className="text-gray-600">{user.branch} • {user.year} • {user.college_id}</p>
             </div>
           </div>
         </div>
