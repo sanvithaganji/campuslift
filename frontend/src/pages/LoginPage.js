@@ -26,6 +26,7 @@ export default function LoginPage({ onLogin }) {
     college_id: "",
     gender: "Male",
     branch: "",
+    year: "1st Year",
     phone: ""
   });
 
