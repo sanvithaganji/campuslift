@@ -53,19 +53,20 @@ export default function ProfilePage({ user, onLogout }) {
                     {user.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>
-                <div className="flex-1">
-                  <h1 className="text-3xl font-bold text-gray-800 mb-2">{user.name}</h1>
-                  <div className="flex items-center space-x-3 mb-3">
-                    <Badge variant="outline">{user.gender}</Badge>
-                    <Badge variant="outline">{user.branch}</Badge>
-                    {isDriver && <Badge className="bg-gradient-to-r from-teal-600 to-cyan-600">Driver</Badge>}
+                  <div className="flex-1">
+                    <h1 className="text-3xl font-bold text-gray-800 mb-2">{user.name}</h1>
+                    <div className="flex items-center space-x-3 mb-3">
+                      <Badge variant="outline">{user.gender}</Badge>
+                      <Badge variant="outline">{user.branch}</Badge>
+                      <Badge variant="outline">{user.year}</Badge>
+                      {isDriver && <Badge className="bg-gradient-to-r from-teal-600 to-cyan-600">Driver</Badge>}
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Star className="w-5 h-5 text-yellow-500 fill-current" />
+                      <span className="text-xl font-semibold text-gray-800">{user.rating}</span>
+                      <span className="text-gray-600">({user.total_rides || 0} rides)</span>
+                    </div>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Star className="w-5 h-5 text-yellow-500 fill-current" />
-                    <span className="text-xl font-semibold text-gray-800">{user.rating}</span>
-                    <span className="text-gray-600">({user.total_rides || 0} rides)</span>
-                  </div>
-                </div>
               </div>
             </CardContent>
           </Card>
