@@ -81,9 +81,12 @@ class RideRequest(BaseModel):
     drop_location: str
     departure_time: str
     ride_type: Literal["Ride Sharing", "Vehicle Pooling"]
-    vehicle_preference: Literal["Car", "Bike", "Any"]
+    timing_type: Literal["Now", "Scheduled"] = "Now"
+    wait_time_minutes: int = 5
+    vehicle_preference: Literal["Car", "Bike", "Auto", "Any"] = "Any"
     gender_preference: Literal["Any", "Same Gender Only"]
     seats_needed: int = 1
+    estimated_fare: Optional[float] = None
     status: Literal["pending", "matched", "active", "completed", "cancelled"] = "pending"
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
@@ -92,7 +95,9 @@ class RideRequestCreate(BaseModel):
     drop_location: str
     departure_time: str
     ride_type: Literal["Ride Sharing", "Vehicle Pooling"]
-    vehicle_preference: Literal["Car", "Bike", "Any"]
+    timing_type: Literal["Now", "Scheduled"] = "Now"
+    wait_time_minutes: int = 5
+    vehicle_preference: Literal["Car", "Bike", "Auto", "Any"] = "Any"
     gender_preference: Literal["Any", "Same Gender Only"]
     seats_needed: int = 1
 
