@@ -168,6 +168,15 @@ class EmergencyAlert(BaseModel):
     alert_type: str
     timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
+class PaymentSplit(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    ride_id: str
+    total_fare: float
+    passengers: List[dict]  # [{user_id, amount, distance_traveled, paid}]
+    split_type: Literal["equal", "distance_based"] = "equal"
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
 # ==================== AUTH ROUTES ====================
 
 @api_router.post("/auth/register", response_model=User)
