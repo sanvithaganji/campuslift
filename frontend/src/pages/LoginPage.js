@@ -224,6 +224,26 @@ export default function LoginPage({ onLogin }) {
                         </Select>
                       </div>
                       <div className="space-y-2">
+                        <Label htmlFor="year">Year</Label>
+                        <Select
+                          value={registerData.year}
+                          onValueChange={(value) => setRegisterData({...registerData, year: value})}
+                        >
+                          <SelectTrigger data-testid="register-year-select">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="1st Year">1st Year</SelectItem>
+                            <SelectItem value="2nd Year">2nd Year</SelectItem>
+                            <SelectItem value="3rd Year">3rd Year</SelectItem>
+                            <SelectItem value="4th Year">4th Year</SelectItem>
+                            <SelectItem value="Faculty">Faculty</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
                         <Label htmlFor="branch">Branch</Label>
                         <Input
                           id="branch"
@@ -234,17 +254,17 @@ export default function LoginPage({ onLogin }) {
                           required
                         />
                       </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input
-                        id="phone"
-                        data-testid="register-phone-input"
-                        type="tel"
-                        value={registerData.phone}
-                        onChange={(e) => setRegisterData({...registerData, phone: e.target.value})}
-                        required
-                      />
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Phone Number</Label>
+                        <Input
+                          id="phone"
+                          data-testid="register-phone-input"
+                          type="tel"
+                          value={registerData.phone}
+                          onChange={(e) => setRegisterData({...registerData, phone: e.target.value})}
+                          required
+                        />
+                      </div>
                     </div>
                     <Button 
                       type="submit" 
