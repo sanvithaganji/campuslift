@@ -71,7 +71,7 @@ export default function LiveRide({ user }) {
   };
 
   const handleCompleteRide = () => {
-    navigate(`/rating/${rideId}`);
+    navigate(`/payment/${rideId}`);
   };
 
   return (
