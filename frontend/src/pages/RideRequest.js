@@ -20,6 +20,8 @@ export default function RideRequest({ user }) {
     drop_location: "",
     departure_time: "",
     ride_type: location.state?.rideType || "Ride Sharing",
+    timing_type: "Now",
+    wait_time_minutes: 5,
     vehicle_preference: "Any",
     gender_preference: "Any",
     seats_needed: 1
