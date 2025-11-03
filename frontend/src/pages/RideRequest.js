@@ -207,6 +207,7 @@ export default function RideRequest({ user }) {
                       <SelectItem value="Any">Any</SelectItem>
                       <SelectItem value="Car">Car</SelectItem>
                       <SelectItem value="Bike">Bike</SelectItem>
+                      <SelectItem value="Auto">Auto</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
