@@ -157,16 +157,40 @@ export default function RideRequest({ user }) {
 
               {/* Departure Time */}
               <div className="space-y-2">
-                <Label htmlFor="departure-time">Departure Time</Label>
+                <Label htmlFor="departure-time">
+                  {formData.timing_type === "Scheduled" ? "Schedule Departure Time" : "Departure Time (Optional)"}
+                </Label>
                 <Input
                   id="departure-time"
                   data-testid="departure-time-input"
                   type="datetime-local"
                   value={formData.departure_time}
                   onChange={(e) => setFormData({...formData, departure_time: e.target.value})}
-                  required
+                  required={formData.timing_type === "Scheduled"}
                 />
               </div>
+
+              {/* Wait Time */}
+              {formData.timing_type === "Now" && (
+                <div className="space-y-2 fade-in">
+                  <Label htmlFor="wait-time">Wait Time (minutes)</Label>
+                  <Select
+                    value={formData.wait_time_minutes.toString()}
+                    onValueChange={(value) => setFormData({...formData, wait_time_minutes: parseInt(value)})}
+                  >
+                    <SelectTrigger data-testid="wait-time-select">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="5">5 minutes</SelectItem>
+                      <SelectItem value="10">10 minutes</SelectItem>
+                      <SelectItem value="15">15 minutes</SelectItem>
+                      <SelectItem value="20">20 minutes</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-500">How long can you wait for other riders?</p>
+                </div>
+              )}
 
               {/* Preferences */}
               <div className="grid grid-cols-2 gap-4">
