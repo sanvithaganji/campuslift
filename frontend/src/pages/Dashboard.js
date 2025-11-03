@@ -148,13 +148,13 @@ export default function Dashboard({ user, onLogout }) {
                 <span>Ride Sharing</span>
               </CardTitle>
               <CardDescription>
-                Find students traveling on similar routes and share your commute
+                Split cab/auto fare with students on similar routes and save money
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Button className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700" data-testid="start-ride-sharing-btn">
                 <Plus className="w-4 h-4 mr-2" />
-                Start Ride Sharing
+                Split a Cab/Auto
               </Button>
             </CardContent>
           </Card>
