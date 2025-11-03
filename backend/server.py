@@ -32,6 +32,7 @@ class User(BaseModel):
     college_id: str
     gender: Literal["Male", "Female", "Other"]
     branch: str
+    year: str
     phone: str
     is_driver: bool = False
     rating: float = 5.0
@@ -46,6 +47,7 @@ class UserCreate(BaseModel):
     college_id: str
     gender: Literal["Male", "Female", "Other"]
     branch: str
+    year: str
     phone: str
 
 class LoginRequest(BaseModel):
