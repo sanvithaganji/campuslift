@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import RideRequest from "./pages/RideRequest";
 import ViewMatches from "./pages/ViewMatches";
 import LiveRide from "./pages/LiveRide";
+import PaymentSplit from "./pages/PaymentSplit";
 import RatingPage from "./pages/RatingPage";
 import ProfilePage from "./pages/ProfilePage";
 import EcoDashboard from "./pages/EcoDashboard";
