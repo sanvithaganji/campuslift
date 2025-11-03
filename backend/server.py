@@ -468,6 +468,47 @@ async def get_ride_tracking(ride_id: str):
         ]
     }
 
+# ==================== PAYMENT ROUTES ====================
+
+@api_router.post("/payment/split")
+async def calculate_payment_split(ride_id: str, total_fare: float, passengers: List[dict]):
+    # passengers = [{user_id, distance_traveled (optional)}]
+    
+    # Check if distance-based split is needed
+    has_distance = any(p.get("distance_traveled") for p in passengers)
+    
+    if has_distance:
+        # Distance-based split
+        total_distance = sum(p.get("distance_traveled", 0) for p in passengers)
+        for p in passengers:
+            p["amount"] = round((p.get("distance_traveled", 0) / total_distance) * total_fare, 2)
+            p["paid"] = False
+        split_type = "distance_based"
+    else:
+        # Equal split
+        amount_per_person = round(total_fare / len(passengers), 2)
+        for p in passengers:
+            p["amount"] = amount_per_person
+            p["paid"] = False
+        split_type = "equal"
+    
+    payment_split = PaymentSplit(
+        ride_id=ride_id,
+        total_fare=total_fare,
+        passengers=passengers,
+        split_type=split_type
+    )
+    
+    await db.payment_splits.insert_one(payment_split.model_dump())
+    return payment_split
+
+@api_router.get("/payment/{ride_id}")
+async def get_payment_split(ride_id: str):
+    payment = await db.payment_splits.find_one({"ride_id": ride_id}, {"_id": 0})
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+    return payment
+
 app.include_router(api_router)
 
 app.add_middleware(
