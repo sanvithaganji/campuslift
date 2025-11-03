@@ -106,6 +106,16 @@ function App() {
             }
           />
           <Route
+            path="/payment/:rideId"
+            element={
+              user ? (
+                <PaymentSplit user={user} />
+              ) : (
+                <Navigate to="/" replace />
+              )
+            }
+          />
+          <Route
             path="/rating/:rideId"
             element={
               user ? (
